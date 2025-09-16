@@ -1,0 +1,82 @@
+/* Общие стили для шапки */
+header {
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* Верхняя строка */
+.top-bar {
+    display: flex;
+    justify-content: space-between; /* слева/по центру/справа */
+    align-items: center;
+    padding: 5px 20px;
+    background-color: #f0f0f0;
+    font-size: 14px;
+}
+
+/* Нижняя строка */
+.bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #e0e0e0;
+}
+
+/* Логотип */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Кнопка каталога */
+.btn-catalog {
+    padding: 5px 15px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+/* Поиск */
+.bottom-center form {
+    display: flex;
+    align-items: center;
+}
+
+.bottom-center input[type="text"] {
+    padding: 5px;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+}
+
+.bottom-center button {
+    padding: 5px 10px;
+    border: 1px solid #007bff;
+    background-color: #007bff;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+/* Кнопки справа */
+.bottom-right a {
+    margin-left: 10px;
+    text-decoration: none;
+    color: #333;
+    padding: 5px 10px;
+}
+
+.bottom-right a:hover {
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+}
+
+/* Ссылки соцсетей */
+.top-right a {
+    margin-left: 10px;
+    text-decoration: none;
+    color: #333;
+}

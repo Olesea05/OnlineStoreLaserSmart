@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}LaserSmart{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+        <div class="top-left">
+            <span class="logo">LaserSmart</span>
+        </div>
+        <div class="top-center">
+            <span>Молдова, +373 123 456 789</span>
+        </div>
+        <div class="top-right">
+            <a href="https://t.me/yourtelegram" target="_blank">Telegram</a>
+            <a href="https://instagram.com/yourinstagram" target="_blank">Instagram</a>
+        </div>
+        </div>
+
+        <!-- Нижняя строка -->
+        <div class="bottom-bar">
+            <div class="bottom-left">
+                <a href="#" class="btn-catalog">Каталог</a>
+            </div>
+            <div class="bottom-center">
+                <form action="#" method="get">
+                    <input type="text" name="search" placeholder="Поиск...">
+                    <button type="submit">Найти</button>
+                </form>
+            </div>
+            <div class="bottom-right">
+                {% if user.is_authenticated %}
+                    <a href="#">Личный кабинет</a>
+                {% else %}
+                    <a href="#">Войти</a>
+                {% endif %}
+                <a href="#">Сравнение</a>
+                <a href="#">Корзина</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2025 LaserSmart. Все права защищены.</p>
+    </footer>
+</body>
+</html>
