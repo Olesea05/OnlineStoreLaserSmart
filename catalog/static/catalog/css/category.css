@@ -1,0 +1,94 @@
+/* ===== Блок категорий и товаров ===== */
+.category-products {
+    padding-top: 20px; /* отступ сверху */
+}
+
+.category-products h2 {
+    margin: 0 0 40px 0; /* увеличенный нижний отступ */
+    font-size: 28px;
+}
+
+/* Сетка карточек продуктов */
+.category-products .products-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding-top: 0; /* убрали дополнительный отступ сверху */
+}
+
+/* ===== Карточка продукта ===== */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: calc(20% - 16px); /* 5 карточек в ряд */
+    padding: 0; /* убрали внутренний отступ */
+    border: none; /* убрали рамку */
+    border-radius: 0; /* убрали скругления */
+    transition: 0.3s;
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px; /* фиксированная высота */
+    object-fit: cover;
+}
+
+.product-card h3 {
+    margin: 10px 0 5px 0;
+    font-size: 18px;
+}
+
+.product-card p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.product-card .price {
+    font-weight: bold;
+    margin: 5px 0 10px 0;
+}
+
+/* ===== Кнопки в карточке ===== */
+.product-buttons {
+    display: flex;
+    justify-content: left;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.product-buttons button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Серая кнопка "Добавить в корзину" */
+.add-to-cart {
+    background-color: #888; /* серый цвет */
+    color: #fff;
+}
+
+/* Красная кнопка "Избранное" */
+.add-to-favorite {
+    background-color: #ff6b6b;
+    color: #fff;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 1200px) {
+    .product-card { width: calc(25% - 16px); }  /* 4 карточки в ряд */
+}
+@media (max-width: 992px) {
+    .product-card { width: calc(33.33% - 16px); } /* 3 карточки в ряд */
+}
+@media (max-width: 768px) {
+    .product-card { width: calc(50% - 16px); }    /* 2 карточки в ряд */
+}
+@media (max-width: 480px) {
+    .product-card { width: 100%; }               /* 1 карточка в ряд */
+}

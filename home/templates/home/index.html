@@ -3,6 +3,40 @@
 {% block title %}Главная{% endblock %}
 
 {% block content %}
-<h2>Добро пожаловать в LaserSmart!</h2>
-<p>Главная страница вашего портфолио-магазина.</p>
+<main>
+    <section class="collection">
+        <h2>Самые популярные товары</h2>
+        <div class="products-grid">
+            {% for product in popular.products.all %}
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.slug %}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                        <h3>{{ product.name }}</h3>
+                    </a>
+                </div>
+            {% empty %}
+                <p>Нет товаров</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="collection">
+        <h2>Супер-предложения</h2>
+        <div class="products-grid">
+            {% for product in super_offer.products.all %}
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.slug %}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                        <h3>{{ product.name }}</h3>
+                    </a>
+                </div>
+            {% empty %}
+                <p>Нет товаров</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
 {% endblock %}

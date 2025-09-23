@@ -1,0 +1,50 @@
+{% extends 'home/base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<main>
+    <div class="container product-detail">
+        <div class="product-detail-wrapper">
+            <!-- Левая часть: большая картинка -->
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% endif %}
+            </div>
+
+            <!-- Правая часть: информация о товаре -->
+            <div class="product-info">
+                <!-- Название и избранное -->
+                <div class="product-title-favorite">
+                    <h1>{{ product.name }}</h1>
+                    <button class="add-to-favorite">❤</button>
+                </div>
+
+                <!-- Тонкая серенькая линия -->
+                <hr class="thin-divider">
+
+                <!-- Цена и корзина -->
+                <div class="product-price-cart">
+                    <span class="price">${{ product.price }}</span>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+
+                <hr class="thin-divider">
+
+                <!-- Описание -->
+                <div class="product-description">
+                    <h3>Описание</h3>
+                    <p>
+                        {% if product.description %}
+                            {{ product.description }}
+                        {% else %}
+                            Описание отсутствует
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,93 @@
+/* ===== Блок страницы товара ===== */
+.product-detail-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Левая часть: изображение */
+.product-image {
+    flex: 1 1 400px; /* минимальная ширина 400px, растягивается */
+}
+.product-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Правая часть: информация о товаре */
+.product-info {
+    flex: 1 1 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Название + избранное */
+.product-title-favorite {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.product-title-favorite h1 {
+    font-size: 32px;
+    margin: 0;
+}
+.add-to-favorite {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #ff6b6b;
+}
+
+/* Тонкая линия */
+.thin-divider {
+    border: none;
+    height: 1px;
+    background-color: rgba(0,0,0,0.2);
+    margin: 0;
+}
+
+/* Цена и корзина */
+.product-price-cart {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between;
+}
+.product-price-cart .price {
+    font-size: 28px;
+    font-weight: bold;
+}
+.add-to-cart {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #d9d9d9;
+    color: black;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Описание */
+.product-description h3 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+.product-description p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 992px) {
+    .product-detail-wrapper {
+        flex-direction: column;
+    }
+    .product-info, .product-image {
+        flex: 1 1 100%;
+    }
+}
